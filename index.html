@@ -1,26 +1,40 @@
+---
+---
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-	<title>Adithya A Rao | Hopfield Networks</title>
-	<link rel="stylesheet" type="text/css" href="main.css">
-	<script type="text/javascript"
-	src="http://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-	</script>
-	<script type="text/x-mathjax-config">
-		MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
-	</script>
+{% include head.html %}
+    <title>Hopfield Networks · Adithya A Rao</title>
+    <link rel="stylesheet" href="/css/post.css">
+    <link rel="stylesheet" href="main.css">
+    <!-- KaTeX for the maths, pinned to one version -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.querySelector("main"), {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false }
+                ]
+            });
+        });
+    </script>
 </head>
-<body>
-	<div id="main-cont">
-		
-		<center id="desc">
-			<h1>Hopfield Networks</h1>
-			<div id="content">
-				The Hopfield Network, named after its creator - Nobel Prize winner John Hopfield, is one of the first <i>Neural Networks</i> designed to function as an associative memory system.  It stores patterns as local minimas of a Hamiltonian, allowing it to retrieve complete patterns even when given partially corrupted or incomplete inputs are given.
+<body class="sub-page post-page">
+<div class="page">
+
+    <header class="sub-header">
+        <p class="back"><a href="/blog">← Blog</a></p>
+        <h1>Hopfield Networks</h1>
+    </header>
+
+    <main>
+The Hopfield Network, named after its creator - Nobel Prize winner John Hopfield, is one of the first <i>Neural Networks</i> designed to function as an associative memory system.  It stores patterns as local minimas of a Hamiltonian, allowing it to retrieve complete patterns even when given partially corrupted or incomplete inputs are given.
 				
-				<div id="sandbox-describe">
+				<div class="sandbox-note">
 					The following sandbox allows you to experiment with a Hopfield network. On the left, you'll find $N = n^2$ nodes arranged in an $n\times n$ grid for visual clarity. You can adjust the number of nodes by modifying the number of "rows" and clicking the reset button (note that the computations will be done on "your" system, so be careful with setting this to anything more than 10 or 12). Click on the nodes to toggle their values, and you can add the pattern you've created to the memory by clicking the Add to Memory button. The Clear Board button will clear the board but will not erase the stored memory, while the Reset button completely clears and reinitializes everything.<br>
 
 					On the right, you can see the weight matrix $W$ for the saved patterns displayed as a heatmap.<br><br>
@@ -32,15 +46,15 @@
 					For more details on the working of the Hopfield network, scroll down the the next section.
 				</div>
 
-				<center id="sandbox">
+				<section class="sandbox" id="sandbox">
 					<h2>Sandbox</h2>
-					<div id="sandbox-cont">
+					<div class="sandbox-cont">
 						<div id="sb-left">
 							<div id="board" class="board"></div>
 							<div id="controls" class="controls">
 								<div id="init">
 									<label for="number">Number of rows</label>
-									<input type="number" id="number" value="8"></input>
+									<input type="number" id="number" value="8">
 									<button onclick="initialize()">Reset</button>
 									<button onclick="clearBoard()">Clear Board</button>
 								</div>
@@ -51,9 +65,9 @@
 									<button onclick="run()">Run</button>
 								</div>
 							</div>
-							<div style="margin-top: 20px;">
+							<div>
 								<!-- <button onclick="showSaves()">Refresh Saves</button> -->
-								<h3 style="margin: 0;">Saves:</h3>
+								<h3>Saves:</h3>
 								<div id="saves"></div>
 							</div>
 						</div>
@@ -62,9 +76,9 @@
 							<div id="heatmap">Weight Matrix: &nbsp; <span id="lower">-1</span> &nbsp; <div id="colors"></div> &nbsp; <span id="upper"> 1</span></div>
 						</div>
 					</div>
-				</center>
+				</section>
 
-				<center><h2>Mathematics Behind It</h2></center>
+				<h2>Mathematics Behind It</h2>
 				In its simplest form, a Hopfield network consists of $N$ binary neurons, i.e. it is modeled by a $N$ dimensional vector $v\equiv \{ v_i \},~v_i \in \{-1, 1 \}$. The neurons are fully connected, meaning each neuron is connected to every other neuron, with the connection strength represented by a weight matrix $W$ of size $N\times N$. Importantly, the weights are symmetric $W_{ij} = W_{ji}$ and have no self-connection $W_{ii} = 0$<br><br>
 
 				A key property of the Hopfield network is that it is equivalent to a spin system with every spin interacting with every other spin with varying strength which is given by the elements of the weight matrix. Or in other words, we can write an energy of the system as 
@@ -118,9 +132,11 @@
 				Thus, the Hopfield update rule leads to a decrease in the energy function by systematically aligning each neuron with its weighted inputs, thereby driving the system toward stable configurations that correspond to associative memories.
 
 				<br><br>
-			</div> 
-		</center>
-	</div>
+    </main>
+
+{% include footer.html %}
+
+</div>
+<script src="main.js"></script>
 </body>
-<script type="text/javascript" src="main.js"></script>
 </html>
