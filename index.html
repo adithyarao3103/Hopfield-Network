@@ -9,7 +9,7 @@ image: thumb.svg
 style: main.css
 script: main.js
 ---
-{% unless site.data.sketches %}<script>location.replace("/interactive/Hopfield-Network/");</script>{% endunless %}{% comment %} This repository also builds a page of its own, without the site's template; send visitors to the real one. {% endcomment %}
+<script>if (!location.pathname.startsWith("/interactive/")) location.replace("/interactive/Hopfield-Network/");</script>{% comment %} This repository also builds a page of its own, at /Hopfield-Network/, without the site template; send its visitors to the real one. {% endcomment %}
 
 <p>The Hopfield Network, named after its creator - Nobel Prize winner John Hopfield, is one of the first <i>Neural Networks</i> designed to function as an associative memory system. It stores patterns as local minimas of a Hamiltonian, allowing it to retrieve complete patterns even when given partially corrupted or incomplete inputs are given.</p>
 
